@@ -74,6 +74,7 @@ export const Experience = () => {
       l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]);
       l.setAttribute("x2", c[0]); l.setAttribute("y2", c[1]);
       l.style.opacity = 1;
+      l.classList.toggle("tie", seg[2] === "tie");
     }
   }), []);
 
@@ -122,7 +123,7 @@ export const Experience = () => {
           {ROLES.map((r, i) => (
             <div
               key={r.org}
-              className={`star${active === i ? " on" : ""}`}
+              className={`star${active === i ? " on" : ""}${r.polaris ? " polaris" : ""}`}
               ref={(e) => { roleEls.current[i] = e; }}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(-1)}
@@ -141,7 +142,7 @@ export const Experience = () => {
         </div>
         <ol className="const-legend" data-testid="const-legend">
           {ROLES.map((r, i) => (
-            <li key={r.org} className={active === i ? "on" : ""} onClick={() => setActive(active === i ? -1 : i)}>
+            <li key={r.org} className={`${active === i ? "on" : ""}${r.polaris ? " polaris" : ""}`} onClick={() => setActive(active === i ? -1 : i)}>
               <span className="legend-num">{i + 1}</span>
               <span><span className="star-org">{r.org}</span><span className="star-role">{r.role}</span><span className="star-when">{r.when}</span></span>
             </li>

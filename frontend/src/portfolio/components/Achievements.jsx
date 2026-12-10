@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { ACHIEVEMENTS, PROFILE } from "@/portfolio/data";
 import { rng } from "@/portfolio/sky/textures";
 import { Reveal, SectionTitle } from "@/portfolio/components/Reveal";
+import { Patch } from "@/portfolio/components/Patch";
 
 // a noisy trace drawn twice end to end so the scroll loops seamlessly
 const trace = (seed) => {
@@ -14,13 +15,14 @@ const trace = (seed) => {
   return ys.map((y, i) => `${i * 2},${y}`).join(" ");
 };
 
-const Row = ({ id, name, desc, fmt, sig, seed, href, cta, testid }) => {
+const Row = ({ id, name, desc, fmt, sig, seed, href, cta, testid, patch }) => {
   const points = useMemo(() => trace(seed), [seed]);
   const Tag = href ? "a" : "div";
   const linkProps = href ? { href, target: "_blank", rel: "noopener noreferrer", download: true } : { tabIndex: 0 };
   return (
     <Tag className="dsn-row" style={{ "--sig": `${sig}%` }} data-testid={testid} {...linkProps}>
       <span className="dsn-id">{id}</span>
+      {patch ? <Patch type={patch} id={seed} /> : <span className="patch patch-doc" aria-hidden="true">PDF</span>}
       <span className="dsn-body">
         <span className="dsn-name">{name}</span>
         <span className="dsn-desc"><span>{desc}</span></span>

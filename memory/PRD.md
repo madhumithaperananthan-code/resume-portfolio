@@ -24,7 +24,12 @@ React (CRA/craco), frontend only. three.js 0.160 sky scene (background shader, s
 - Skills: draggable 3D tag sphere with filters, and a flat list on mobile
 - Footer marquee, SVG favicon/logo mark, larger and bolder type
 
+## Iteration 2 (2026-12-10)
+- Portrait added to the About porthole (public asset URL in data.js)
+- Constellations are now Cassiopeia and Cygnus only. A gold North Star (Polaris), joined by a dashed line, marks the Red Hat Linux Administrator Certification (global certification)
+- Embroidered mission-patch badges on each achievement row (winner, finalist, 24H, code), plus a PDF patch on the resume row
+- "Open a channel" contact section: pulsing beacon, one-tap mailto button, tap the address to copy it
+
 ## Backlog
-- P0: Swap in the real portrait when it is uploaded
-- P1: Project links or screenshots if the user provides them
+- P0: Project links or screenshots if the user provides them
 - P2: Engraved constellation art (reference uses Sidney Hall plates), bloom post-processing

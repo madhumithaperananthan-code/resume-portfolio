@@ -13,6 +13,7 @@ import { Achievements } from "@/portfolio/components/Achievements";
 import { Experience } from "@/portfolio/components/Experience";
 import { Skills } from "@/portfolio/components/Skills";
 import { Footer } from "@/portfolio/components/Footer";
+import { Contact } from "@/portfolio/components/Contact";
 
 export default function App() {
   const [skyReady, setSkyReady] = useState(false);
@@ -49,6 +50,7 @@ export default function App() {
         <Achievements />
         <Experience />
         <Skills />
+        <Contact />
       </main>
       <Footer />
     </div>

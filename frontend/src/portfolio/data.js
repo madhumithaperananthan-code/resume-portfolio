@@ -3,8 +3,8 @@ export const PROFILE = {
   last: "Perananthan",
   full: "Madhumitha Perananthan",
   initials: "MP",
-  // Set to an image URL once the portrait is uploaded
-  photo: null,
+  photo:
+    "https://customer-assets-v7afamib.emergentagent.net/job_resume-portfolio-474--2yferuyq/artifacts/e01c3683ef06bb69_WhatsApp%20Image%202026-12-10%20at%2010.56.17.jpeg",
   email: "madhumithaperananthan@gmail.com",
   github: "https://github.com/madhumithaperananthan-code",
   linkedin: "https://www.linkedin.com/in/madhumitha-perananthan-8016b23b6/",
@@ -73,13 +73,13 @@ export const PROJECTS = [
 ];
 
 export const ACHIEVEMENTS = [
-  { name: "Project Presentation · PSG Technology", desc: "Winner of the project presentation event at PSG Technology, Coimbatore.", fmt: "Winner", sig: 100 },
-  { name: "Project Presentation · Kongu Engineering College", desc: "Winner of the project presentation event at Kongu Engineering College, Coimbatore.", fmt: "Winner", sig: 100 },
-  { name: "HACKNEX'26 · Karunya University", desc: "Finalist in the HACKNEX'26 24-hour hackathon at Karunya University, Coimbatore.", fmt: "Finalist", sig: 86 },
-  { name: "Technosummit'26 · Sathyabama Institute", desc: "Participated in the Technosummit'26 24-hour hackathon at Sathyabama Institute of Science and Technology, Chennai.", fmt: "24H", sig: 68 },
-  { name: "DevSpark Hackathon", desc: "Participated in the DevSpark 24-hour hackathon.", fmt: "24H", sig: 64 },
-  { name: "Code-a-thon · Ramakrishna College", desc: "Participated in the Code-a-thon at Ramakrishna College (2024).", fmt: "2024", sig: 58 },
-  { name: "Code-a-thon · CIT Coimbatore", desc: "Participated in the Code-a-thon at CIT, Coimbatore.", fmt: "Code", sig: 54 },
+  { name: "Project Presentation · PSG Technology", desc: "Winner of the project presentation event at PSG Technology, Coimbatore.", fmt: "Winner", sig: 100, patch: "winner" },
+  { name: "Project Presentation · Kongu Engineering College", desc: "Winner of the project presentation event at Kongu Engineering College, Coimbatore.", fmt: "Winner", sig: 100, patch: "winner" },
+  { name: "HACKNEX'26 · Karunya University", desc: "Finalist in the HACKNEX'26 24-hour hackathon at Karunya University, Coimbatore.", fmt: "Finalist", sig: 86, patch: "finalist" },
+  { name: "Technosummit'26 · Sathyabama Institute", desc: "Participated in the Technosummit'26 24-hour hackathon at Sathyabama Institute of Science and Technology, Chennai.", fmt: "24H", sig: 68, patch: "hack" },
+  { name: "DevSpark Hackathon", desc: "Participated in the DevSpark 24-hour hackathon.", fmt: "24H", sig: 64, patch: "hack" },
+  { name: "Code-a-thon · Ramakrishna College", desc: "Participated in the Code-a-thon at Ramakrishna College (2024).", fmt: "2024", sig: 58, patch: "code" },
+  { name: "Code-a-thon · CIT Coimbatore", desc: "Participated in the Code-a-thon at CIT, Coimbatore.", fmt: "Code", sig: 54, patch: "code" },
 ];
 
 // role stars on the constellation, in order
@@ -88,6 +88,7 @@ export const ROLES = [
   { org: "PSG Technology", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "Kongu Engineering College", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "HACKNEX'26 · Karunya University", role: "Finalist, 24-Hour Hackathon", when: "2026" },
+  { org: "Red Hat · North Star", role: "Red Hat Linux Administrator Certification", when: "Global Certification", polaris: true },
 ];
 
 export const SKILL_CATS = [
