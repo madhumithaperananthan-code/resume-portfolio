@@ -30,6 +30,11 @@ React (CRA/craco), frontend only. three.js 0.160 sky scene (background shader, s
 - Embroidered mission-patch badges on each achievement row (winner, finalist, 24H, code), plus a PDF patch on the resume row
 - "Open a channel" contact section: pulsing beacon, one-tap mailto button, tap the address to copy it
 
+## Iteration 3 (2026-12-10)
+- North Star now shows the official title from the certificate, "Red Hat Certified System Administrator (RHCSA)", Dec 2025, with a "View credential" link that opens the certificate PDF. The link appears on desktop and in the mobile legend
+- "Contact" added to the top menu (smooth-scrolls to #contact)
+- "Transmission received" toast after tapping the email button: drifting satellite, signal waves, 3.2s countdown bar
+
 ## Backlog
 - P0: Project links or screenshots if the user provides them
 - P2: Engraved constellation art (reference uses Sidney Hall plates), bloom post-processing

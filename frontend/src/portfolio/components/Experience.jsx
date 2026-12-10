@@ -7,6 +7,12 @@ import { Reveal, SectionTitle } from "@/portfolio/components/Reveal";
 const MAX_STARS = 8;
 const MAX_LINES = 9;
 
+const Credential = ({ href, testid }) => (
+  <a className="credential-link" href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} data-testid={testid}>
+    View credential <i>↗</i>
+  </a>
+);
+
 // the stars' box inside the stage; wide on desktop so labels can sit outside the figure
 const starBox = (w, h) => {
   const desk = w >= 700;
@@ -136,6 +142,7 @@ export const Experience = () => {
                 <span className="star-org">{r.org}</span>
                 <span className="star-role">{r.role}</span>
                 <span className="star-when">{r.when}</span>
+                {r.link && <Credential href={r.link} testid="polaris-credential-link" />}
               </span>
             </div>
           ))}
@@ -144,7 +151,7 @@ export const Experience = () => {
           {ROLES.map((r, i) => (
             <li key={r.org} className={`${active === i ? "on" : ""}${r.polaris ? " polaris" : ""}`} onClick={() => setActive(active === i ? -1 : i)}>
               <span className="legend-num">{i + 1}</span>
-              <span><span className="star-org">{r.org}</span><span className="star-role">{r.role}</span><span className="star-when">{r.when}</span></span>
+              <span><span className="star-org">{r.org}</span><span className="star-role">{r.role}</span><span className="star-when">{r.when}</span>{r.link && <Credential href={r.link} testid="legend-credential-link" />}</span>
             </li>
           ))}
         </ol>

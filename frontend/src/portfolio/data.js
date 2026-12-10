@@ -18,6 +18,7 @@ export const NAV = [
   { id: "achievements", label: "Achievements" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const RECORD = [
@@ -88,7 +89,8 @@ export const ROLES = [
   { org: "PSG Technology", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "Kongu Engineering College", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "HACKNEX'26 · Karunya University", role: "Finalist, 24-Hour Hackathon", when: "2026" },
-  { org: "Red Hat · North Star", role: "Red Hat Linux Administrator Certification", when: "Global Certification", polaris: true },
+  { org: "Red Hat · North Star", role: "Red Hat Certified System Administrator (RHCSA)", when: "Dec 2025 · Global Certification", polaris: true,
+    link: "https://customer-assets-v7afamib.emergentagent.net/job_resume-portfolio-474--2yferuyq/artifacts/1b5f4df477b3cff8_RHTProfessionalCertification20261210-20-u6agix.pdf" },
 ];
 
 export const SKILL_CATS = [
