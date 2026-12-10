@@ -1,57 +1,56 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { startLoop, subscribe } from "@/portfolio/loop";
+import { initSmooth, getLenis } from "@/portfolio/smooth";
+import { SkyCanvas } from "@/portfolio/components/SkyCanvas";
+import { Preloader } from "@/portfolio/components/Preloader";
+import { Cursor } from "@/portfolio/components/Cursor";
+import { Header } from "@/portfolio/components/Header";
+import { Hero } from "@/portfolio/components/Hero";
+import { About } from "@/portfolio/components/About";
+import { Projects } from "@/portfolio/components/Projects";
+import { Achievements } from "@/portfolio/components/Achievements";
+import { Experience } from "@/portfolio/components/Experience";
+import { Skills } from "@/portfolio/components/Skills";
+import { Footer } from "@/portfolio/components/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+export default function App() {
+  const [skyReady, setSkyReady] = useState(false);
+  const [lit, setLit] = useState(false);
+  const onReady = useCallback(() => setSkyReady(true), []);
+  const onLift = useCallback(() => setLit(true), []);
 
   useEffect(() => {
-    helloWorldApi();
+    window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    const stop = startLoop();
+    const lenis = initSmooth();
+    lenis.stop();
+    const unsub = subscribe((_, now) => lenis.raf(now));
+    return () => { unsub(); lenis.destroy(); stop(); };
   }, []);
 
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+  useEffect(() => {
+    document.body.classList.toggle("loading", !lit);
+    if (lit) getLenis()?.start();
+  }, [lit]);
 
-function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <a className="skip-link" href="#about">Skip to content</a>
+      <SkyCanvas onReady={onReady} />
+      <Preloader skyReady={skyReady} onLift={onLift} />
+      <Cursor />
+      <Header />
+      <main id="top">
+        <Hero lit={lit} />
+        <About />
+        <Projects />
+        <Achievements />
+        <Experience />
+        <Skills />
+      </main>
+      <Footer />
     </div>
   );
 }
-
-export default App;
