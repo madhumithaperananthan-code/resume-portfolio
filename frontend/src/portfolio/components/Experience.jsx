@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ROLES } from "@/portfolio/data";
-import { FORMATIONS } from "@/portfolio/formations";
+import { FORMATIONS, MAX_ROLES } from "@/portfolio/formations";
 import { subscribe } from "@/portfolio/loop";
 import { Reveal, SectionTitle } from "@/portfolio/components/Reveal";
 
 const MAX_STARS = 8;
 const MAX_LINES = 9;
+const EMPTY = { org: "", role: "", when: "" };
 
 const Credential = ({ href, testid }) => (
   <a className="credential-link" href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} data-testid={testid}>
@@ -27,11 +27,12 @@ export const Experience = () => {
   const roleEls = useRef([]);
   const minorEls = useRef([]);
   const lineEls = useRef([]);
-  const pos = useRef({ roles: ROLES.map(() => [0, 0]), minors: Array.from({ length: MAX_STARS }, () => [0, 0]), init: false });
+  const pos = useRef({ roles: Array.from({ length: MAX_ROLES }, () => [0, 0]), minors: Array.from({ length: MAX_STARS }, () => [0, 0]), init: false });
   const idxRef = useRef(0);
   idxRef.current = idx;
 
   const n = FORMATIONS.length;
+  const entries = FORMATIONS[idx].entries;
   const go = useCallback((d) => { setIdx((i) => (i + d + n) % n); setActive(-1); }, [n]);
 
   useEffect(() => subscribe(() => {
@@ -56,8 +57,20 @@ export const Experience = () => {
         node.style.transform = `translate(${P.roles[ri][0]}px, ${P.roles[ri][1]}px)`;
         const sx = f.stars[si][0];
         node.dataset.side = b.desk ? (sx < 0.5 ? "left" : "right") : (sx > 0.55 ? "left" : "right");
+        node.style.opacity = 1;
+        node.style.pointerEvents = "";
       }
     });
+    for (let ri = f.roles.length; ri < MAX_ROLES; ri++) {
+      const node = roleEls.current[ri];
+      P.roles[ri][0] += (b.x + b.w / 2 - P.roles[ri][0]) * k;
+      P.roles[ri][1] += (b.y + b.h / 2 - P.roles[ri][1]) * k;
+      if (node) {
+        node.style.transform = `translate(${P.roles[ri][0]}px, ${P.roles[ri][1]}px)`;
+        node.style.opacity = 0;
+        node.style.pointerEvents = "none";
+      }
+    }
     for (let i = 0; i < MAX_STARS; i++) {
       const c = minorEls.current[i];
       const exists = i < f.stars.length && !roleOf.has(i);
@@ -126,9 +139,9 @@ export const Experience = () => {
               <circle key={i} r="2.6" className="const-minor-star" ref={(e) => { minorEls.current[i] = e; }} />
             ))}
           </svg>
-          {ROLES.map((r, i) => (
+          {Array.from({ length: MAX_ROLES }, (_, i) => entries[i] || EMPTY).map((r, i) => (
             <div
-              key={r.org}
+              key={i}
               className={`star${active === i ? " on" : ""}${r.polaris ? " polaris" : ""}`}
               ref={(e) => { roleEls.current[i] = e; }}
               onMouseEnter={() => setActive(i)}
@@ -148,7 +161,7 @@ export const Experience = () => {
           ))}
         </div>
         <ol className="const-legend" data-testid="const-legend">
-          {ROLES.map((r, i) => (
+          {entries.map((r, i) => (
             <li key={r.org} className={`${active === i ? "on" : ""}${r.polaris ? " polaris" : ""}`} onClick={() => setActive(active === i ? -1 : i)}>
               <span className="legend-num">{i + 1}</span>
               <span><span className="star-org">{r.org}</span><span className="star-role">{r.role}</span><span className="star-when">{r.when}</span>{r.link && <Credential href={r.link} testid="legend-credential-link" />}</span>
@@ -159,7 +172,7 @@ export const Experience = () => {
           <button className="const-arrow" onClick={() => go(-1)} aria-label="Previous constellation" data-testid="const-prev">←</button>
           <div className="const-title">
             <p className="const-name" data-testid="const-name">{FORMATIONS[idx].name}</p>
-            <p className="const-sub">{idx + 1} of {n}</p>
+            <p className="const-sub">{FORMATIONS[idx].sub} · {idx + 1} of {n}</p>
           </div>
           <button className="const-arrow" onClick={() => go(1)} aria-label="Next constellation" data-testid="const-next">→</button>
         </div>

@@ -35,6 +35,13 @@ React (CRA/craco), frontend only. three.js 0.160 sky scene (background shader, s
 - "Contact" added to the top menu (smooth-scrolls to #contact)
 - "Transmission received" toast after tapping the email button: drifting satellite, signal waves, 3.2s countdown bar
 
+## Iteration 4 (2026-12-10)
+- Constellations rebuilt to 4, each with its own entries (formations.js has an `entries` field per formation):
+  - Cassiopeia and Cygnus: QPay internship, PSG win, Kongu win, HACKNEX'26 finalist (original shapes restored, no Polaris attached)
+  - Leo: Technosummit'26, DevSpark, Code-a-thon Ramakrishna, Code-a-thon CIT
+  - North Star: a standalone gold star for the Red Hat RHCSA, with the View credential link
+- The Achievements section stays a list (DSN panel with patches)
+
 ## Backlog
 - P0: Project links or screenshots if the user provides them
 - P2: Engraved constellation art (reference uses Sidney Hall plates), bloom post-processing

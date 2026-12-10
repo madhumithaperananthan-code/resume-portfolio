@@ -83,12 +83,22 @@ export const ACHIEVEMENTS = [
   { name: "Code-a-thon · CIT Coimbatore", desc: "Participated in the Code-a-thon at CIT, Coimbatore.", fmt: "Code", sig: 54, patch: "code" },
 ];
 
-// role stars on the constellation, in order
+// constellation entries, grouped by which formation shows them
 export const ROLES = [
   { org: "QPay India Pvt. Ltd.", role: "Artificial Intelligence Intern", when: "Dec 2025 – Jan 2026" },
   { org: "PSG Technology", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "Kongu Engineering College", role: "Winner, Project Presentation", when: "Coimbatore" },
   { org: "HACKNEX'26 · Karunya University", role: "Finalist, 24-Hour Hackathon", when: "2026" },
+];
+
+export const HACKATHONS = [
+  { org: "Technosummit'26 · Sathyabama Institute", role: "Participant, 24-Hour Hackathon", when: "Chennai" },
+  { org: "DevSpark Hackathon", role: "Participant, 24-Hour Hackathon", when: "24 Hours" },
+  { org: "Ramakrishna College", role: "Participant, Code-a-thon", when: "2024" },
+  { org: "CIT, Coimbatore", role: "Participant, Code-a-thon", when: "Coimbatore" },
+];
+
+export const CERTS = [
   { org: "Red Hat · North Star", role: "Red Hat Certified System Administrator (RHCSA)", when: "Dec 2025 · Global Certification", polaris: true,
     link: "https://customer-assets-v7afamib.emergentagent.net/job_resume-portfolio-474--2yferuyq/artifacts/1b5f4df477b3cff8_RHTProfessionalCertification20261210-20-u6agix.pdf" },
 ];
